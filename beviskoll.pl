@@ -1,5 +1,18 @@
 valid_rule(CurLine, PrevLines).
 
+in_list(X, [X|_]).
+in_list(X, [_|T]) :-
+    in_list(X, T).
+
+is_premise([_, A, premise], Premises) :-
+    in_list(A, Premises).
+
+is_goal([_, A, _], Goal) :-
+    A == Goal.
+
+valid_rule([_, A, copy(X)], PrevLines) :- % copy x
+    nth1(X, PrevLines, [_, A, _]).
+
 valid_rule([_, and(A,B), andint(X,Y)], PrevLines) :- % ∧i x,y
     nth1(X, PrevLines, [_, A, _]),
     nth1(X, PrevLines, [_, B, _]).
