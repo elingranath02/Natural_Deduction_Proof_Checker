@@ -71,6 +71,17 @@ valid_rule([_, A, pbc(X,Y)], PrevLines) :- % PBC x-y
 
 valid_rule([_, or(A, neg(A)), lem], PrevLines). % LEM
 
+valid_proof(Prems, Goal, Proof) :-
+
+
+verify(InputFileName) :-
+    see(InputFileName),
+    read(Prems),
+    read(Goal),
+    read(Proof),
+    seen,
+    valid_proof(Prems, Goal, Proof).
+
 
 
 
