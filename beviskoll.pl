@@ -1,4 +1,4 @@
-valid_rule(CurLine, PrevLines).
+%valid_rule(CurLine, PrevLines).
 
 in_list(X, [X|_]).
 in_list(X, [_|T]) :-
@@ -71,7 +71,19 @@ valid_rule([_, A, pbc(X,Y)], PrevLines) :- % PBC x-y
 
 valid_rule([_, or(A, neg(A)), lem], PrevLines). % LEM
 
-valid_proof(Prems, Goal, Proof) :-
+%valid_proof(Prems, Goal, Proof)
+
+valid_proof(Prems, G, [[H|T]|N], PrevLines) :-
+    (
+    is_premise([H|T], Prems), 
+    valid_rule([H|T], PrevLines)
+    ;
+    append(PrevLines, [[H|T]], X)
+    ),
+    (is_goal([H|T], G) -> true;
+    valid_proof(Prems, G, N, X)).
+
+
 
 
 verify(InputFileName) :-
@@ -80,7 +92,7 @@ verify(InputFileName) :-
     read(Goal),
     read(Proof),
     seen,
-    valid_proof(Prems, Goal, Proof).
+    valid_proof(Prems, Goal, Proof, []).
 
 
 
