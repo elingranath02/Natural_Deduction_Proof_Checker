@@ -1,0 +1,18 @@
+[or(p, r), imp(p, q), imp(r, s)].
+
+q.
+
+[
+    [1, or(p, r), premise],
+    [2, imp(p, q), premise],
+    [3, imp(r, s), premise],
+    [
+        [4, p, assumption],
+        [5, q, impel(2, 4)]
+    ],
+    [
+        [6, r, assumption],
+        [7, s, impel(3, 6)]
+    ],
+    [8, q, orel(1, 4, 6, 6, 7)]
+].
